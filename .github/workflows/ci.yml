@@ -1,0 +1,72 @@
+name: Backend CI
+
+# Action
+on: 
+  push: 
+    branches: [main]
+  pull_request: 
+    branches: [main]
+
+
+# Event
+jobs:
+
+  # Given name
+  backend-python:
+    runs-on: ubuntu-latest
+
+    # Set work folder (server)
+    defaults:
+      run:
+        working-directory: backend/python
+
+    # Run CI
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup environment
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependency
+        run: |
+          python -m pip -- updgrade pip
+          python -m pip install -r requirements.txt
+      
+      - name: Run Linter
+        run: python -m ruff check main.py
+      
+      - name: Run backend test
+        run: python -m pytest
+
+  # Given name
+  frontend-react:
+    runs-on: ubuntu-latest
+
+    # Set work folder (server)
+    defaults:
+      run:
+        working-directory: frontend
+
+    # Run CI
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependency
+        run: npm ci
+      
+      - name: Run Linter
+        run: npm run linter
+      
+      - name: Run frontend test
+        run: npm run build
+
+    
