@@ -22,6 +22,13 @@ async def landing_page():
         "msg": "Welcome to landing page"
     }
 
+@app.get("/health")
+async def health_page():
+    return {
+        "status": 200,
+        "msg": "The server is working"
+    }
+
 
 @app.post("/users")
 async def users_page(data: UserRequest):

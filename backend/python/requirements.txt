@@ -1,5 +1,6 @@
 fastapi
 uvicorn
-redis
+httpx2
+python-dotenv
 ruff
 pytest
