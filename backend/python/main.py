@@ -1,7 +1,6 @@
 
 import fastapi
 import uvicorn
-
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
