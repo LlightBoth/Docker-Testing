@@ -1,0 +1,41 @@
+# Create services
+services:
+
+  # Backend
+  backend:
+    build: ./backend/python
+    image: llightboth/docker_test:backend
+    container_name: backend_container
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend/python:/app
+
+  # Frontend
+  frontend:
+    build: ./frontend
+    image: llightboth/docker_test:frontend
+    container_name: frontend_container
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on: 
+      - backend
+
+  # Redis (Cached/Rate-Limit)
+  redis:
+    image: redis:7-alpine
+    container_name: redis_container
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command:
+      redis-server --appendonly yes
+
+
+# Crete new volume
+volumes:
+  redis_data:

@@ -6,8 +6,17 @@ body {
   background-color: #fefefe;
 }
 
+.main-container {
+  width: 100%;
+  display: grid;
+  grid-template-areas: "INFO SEARCH LIST";
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto;
+  gap: 1.5rem;
+}
+
 .file-container {
-  width: clamp(250px, 50%, 600px);
+  grid-area: INFO;
   display: flex;
   flex-grow: 1;
   flex-wrap: wrap;
@@ -31,4 +40,50 @@ input, button {
   font-size: medium;
   color: var(--accent);
   background-color: var(--code-bg);
+}
+
+.users-container {
+  grid-area: LIST;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: auto;
+  background: var(--accent-bg);
+  border: 2px solid var(--accent-border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.users-container table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.users-container thead {
+  background: var(--accent-bg);
+  color: var(--text-h);
+}
+
+.users-container th,
+.users-container td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #eee;
+}
+
+.users-container th {
+  font-weight: 600;
+}
+
+.users-container tbody tr {
+  transition: background 0.2s ease;
+}
+
+.users-container tbody tr:hover {
+  background: var(--accent-bg);
+}
+
+.users-container tbody td {
+  color: var(--text);
 }
