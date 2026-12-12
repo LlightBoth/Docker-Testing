@@ -1,18 +1,17 @@
 
-import os
-import dotenv
 import json
+import os
+from contextlib import asynccontextmanager
 
+import dotenv
 import fastapi
 import uvicorn
-
-from contextlib import asynccontextmanager
-from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
-from redis.exceptions import RedisError
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
+from redis.exceptions import RedisError
 
-from config.redis import configRedis, RedisConnection
+from config.redis import RedisConnection, configRedis
 
 dotenv.load_dotenv()
 
