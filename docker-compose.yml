@@ -10,6 +10,14 @@ services:
       - "3000:3000"
     volumes:
       - ./backend/python:/app
+    environment:
+      - PORT=3000
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - FRONTEND_URL=http://localhost:5173
+    depends_on:
+      - redis
+    restart: unless-stopped
 
   # Frontend
   frontend:
@@ -21,19 +29,33 @@ services:
     volumes:
       - ./frontend:/app
       - /app/node_modules
+    environment:
+      - VITE_API_URL=/api
     depends_on: 
       - backend
+    restart: unless-stopped
 
   # Redis (Cached/Rate-Limit)
   redis:
     image: redis:7-alpine
     container_name: redis_container
-    ports:
-      - "6379:6379"
     volumes:
       - redis_data:/data
     command:
       redis-server --appendonly yes
+    restart: unless-stopped
+  
+  nginx:
+    image: nginx:alpine
+    container_name: nginx_container
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+      - frontend
+    restart: unless-stopped
 
 
 # Crete new volume

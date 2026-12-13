@@ -35,7 +35,6 @@ jobs:
           push: true
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/docker-test:backend
-            ${{ secrets.DOCKERHUB_USERNAME }}/docker-test:backend-${{ github.event.workflow_run.head_sha }}
 
       - name: Build and push frontend
         uses: docker/build-push-action@v6
@@ -44,4 +43,3 @@ jobs:
           push: true
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/docker-test:frontend
-            ${{ secrets.DOCKERHUB_USERNAME }}/docker-test:frontend-${{ github.event.workflow_run.head_sha }}
